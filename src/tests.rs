@@ -424,3 +424,28 @@ fn shift_large() {
 fn alu_imm_invalid_panics() {
   run_test_expect_panic("tests/asm/alu_imm_invalid.s");
 }
+
+// Multiply, divide, remainder, and bit counts, including the no-trap division
+// edge cases and their Overflow flag.
+#[test]
+fn mul_div() {
+  run_test("tests/asm/mul_div.s", 16);
+}
+
+// set<cc> for every condition code under five flag patterns.
+#[test]
+fn set_cc() {
+  run_test("tests/asm/set_cc.s", 5);
+}
+
+// cmov<cc> for every condition code under five flag patterns.
+#[test]
+fn cmov_cc() {
+  run_test("tests/asm/cmov_cc.s", 5);
+}
+
+// A cmov/set with an undefined condition code is an invalid instruction.
+#[test]
+fn cond_move_invalid_panics() {
+  run_test_expect_panic("tests/asm/cond_move_invalid.s");
+}
